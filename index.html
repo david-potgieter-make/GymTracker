@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lift Log</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111111">
@@ -12,12 +12,12 @@
 <style>
 :root{--bg:#111;--panel:#1c1c1c;--line:#333;--text:#f2f2f2;--dim:#9a9a9a;--accent:#c6f432;--accent-ink:#111;--danger:#ff6b5e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom));overflow-x:hidden}
 main{max-width:640px;margin:0 auto;padding:16px}
 h1,h2,h3{margin:0}
 h2{font-size:20px;margin-bottom:12px}
 h3{font-size:17px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);display:flex;z-index:5}
+nav{position:fixed;bottom:0;left:0;right:0;padding:0 max(env(safe-area-inset-right),12px) env(safe-area-inset-bottom) max(env(safe-area-inset-left),12px);background:var(--panel);border-top:1px solid var(--line);display:flex;z-index:5}
 nav button{flex:1;background:none;border:0;color:var(--dim);padding:16px 4px;font:inherit;font-weight:600;cursor:pointer;border-top:3px solid transparent}
 nav button.on{color:var(--accent);border-top-color:var(--accent)}
 button,input,select{font:inherit;color:var(--text)}
@@ -58,8 +58,8 @@ svg{width:100%;height:auto;display:block}
 .dot{width:22px;height:22px;border-radius:4px;border:1px solid var(--line);background:#111;font-size:11px;color:var(--dim);display:flex;align-items:center;justify-content:center}
 .dot.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .today{width:48px;height:48px;font-size:22px}
-.week,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cd{aspect-ratio:1;max-height:56px;border:1px solid var(--line);border-radius:8px;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--dim)}
+.week,.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cd{min-width:0;aspect-ratio:1;max-height:56px;border:1px solid var(--line);border-radius:8px;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--dim)}
 .cd.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .cd.today{outline:2px solid var(--text);outline-offset:1px}
 .bar{height:10px;background:#111;border:1px solid var(--line);border-radius:6px;margin-top:12px;overflow:hidden}
